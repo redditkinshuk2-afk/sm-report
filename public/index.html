@@ -3,31 +3,26 @@
 *{box-sizing:border-box}body{margin:0;background:#f4f5f9;color:#191b33;font:14px system-ui}main,header>div{max-width:1390px;margin:auto;padding:0 4%}header{background:#191a32;color:white}header>div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header>div{padding-block:18px}strong{font-size:20px;letter-spacing:-.7px}i{display:inline-block;background:#aff4cd;color:#171932;border-radius:9px;padding:5px 10px;margin-right:8px;font-style:normal}
 button,select,input{border:1px solid #dadde8;border-radius:9px;padding:10px 13px;font:inherit;background:white;color:inherit;max-width:100%}button,select,th{cursor:pointer}button:hover,th:hover{opacity:.76}button{font-weight:600}header button{color:#20213c;background:#aff4cd;border:0}header button:first-child{background:#333550;color:white}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.4px;margin:0}h2{font-size:18px;letter-spacing:-.45px;margin:0}p,small{color:#64697e;line-height:1.6}small{display:block}main{padding-block:32px}.badge{background:#fff1cb;color:#764d07;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:600}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:20px 0}article,section,dialog{background:white;border-radius:15px;border:1px solid #e2e4ed;padding:20px;min-width:0}article b{font-size:clamp(21px,2vw,30px);display:block;margin:7px 0;letter-spacing:-1px}article:first-child{background:#5144c4;color:white}article:first-child small{color:#eeeaff}section{margin-bottom:18px}.bar{display:grid;grid-template-columns:minmax(110px,30%) 1fr auto;align-items:center;gap:14px;margin-top:17px}.track{background:#f2f2f8;border-radius:5px}.track div{height:13px;border-radius:5px}.ig{background:#8856d8}.yt{background:#ee705b}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}.cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.scroll{overflow:auto;margin:16px -20px -10px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:14px 12px;border-top:1px solid #edeef4}th{background:#f9fafc;color:#555a70;font-size:12px}td:first-child,th:first-child{text-align:left;padding-left:20px}td:first-child{max-width:320px}td:last-child,th:last-child{padding-right:20px}td:last-child{color:#5144c4;font-weight:700}a{color:#5144c4}dialog{width:520px;max-width:95vw}dialog::backdrop{background:#15143199}label{display:block;margin:12px 0}label>*{display:block;width:100%;margin-top:5px}.primary{background:#5144c4;color:white}#error{color:#b22430}footer{line-height:1.7;color:#62677c}#clear{float:right} @media(max-width:620px){main{padding-block:18px}article,section{padding:14px}.scroll{margin-inline:-14px}.grid{grid-template-columns:1fr 1fr}button,select,input{padding:9px}}
 </style>
-<header><div><strong><i>↗</i>GrowEasy</strong><div class=row><button hidden id=exportBtn>Export CSV</button><button hidden id=add>＋ Import videos</button></div></div></header>
-<form id=gate style="margin:12vh auto;max-width:420px;padding:28px;background:white;border-radius:16px"><h2>GrowEasy · Private reports</h2><label>Viewing password<input type=password required id=password autocomplete=current-password></label><button class=primary>View dashboard</button><p role=status id=msg></p></form><main hidden><div class=row><h1>Daily performance</h1><select aria-label="Report date" id="day"></select><span id=statusText class=badge></span></div>
+<header><div><strong><i>↗</i>GrowEasy</strong><div class=row><button id=exportBtn>Export CSV</button></div></div></header>
+<main><div class=row><h1>Daily performance</h1><select aria-label="Report date" id="day"></select><span id=statusText class=badge></span></div>
 <p id="note"></p><details><summary style="cursor:pointer;font-weight:600">Coverage across 8 accounts</summary><div id=profiles style="display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));margin:12px 0"></div></details><p id=summary></p><div class=row><div class=row><select id=platform aria-label=Platform><option value="">All platforms</option><option>Instagram</option><option>YouTube</option></select><select id=account aria-label=Account></select></div><input type=search id=search placeholder="Search videos…" aria-label="Search videos"></div>
 <div class=grid id=cards></div>
 <section><div class=row><h2>Top videos</h2><div class=row><small><span class="dot ig"></span>Instagram　<span class="dot yt"></span>YouTube</small><select id=rank aria-label="Rank by"></select></div></div><div id=bars></div></section>
 <section><div class=row><h2>Video breakdown</h2><small>Choose a column to sort</small></div><div class=scroll><table><thead id=head></thead><tbody id=bodyRows></tbody></table></div></section>
-<footer><button id=clear>Clear imports</button>Growth counts new Instagram followers or YouTube subscribers attributed to each video. Per 1K = growth ÷ views × 1,000.<br>— means unavailable. Totals include reported values only. Shares and reshares may overlap. Compare data from matching reporting periods.</footer></main>
-<dialog id=modal><div class=row><h2>Import a CSV</h2><button id=closeBtn>Close</button></div>
-<p>Use the <a href="template.csv" download>blank template</a>, YouTube Studio content table or a Meta content export. Include a video ID or URL and at least one metric. Use matching time periods across files.</p>
-<label>Default platform<select id=source><option>Instagram</option><option>YouTube</option></select></label>
-<label>Default account if missing<datalist id=choices></datalist><input list=choices id=page placeholder="@yourpage"></label>
-<label>Video data<input type=file id=file accept=".csv,.tsv"></label>
-<p>Matching platform, account and video IDs replace the entire previous row. Your imports stay in this browser on this device. Export a backup before moving the dashboard.</p><p id=error role=alert></p><button class=primary id=loadBtn>Import data</button></dialog>
-<script>
+<footer>Growth counts new Instagram followers or YouTube subscribers attributed to each video. Per 1K = growth ÷ views × 1,000.<br>— means unavailable. Totals include reported values only. Shares and reshares may overlap. Compare data from matching reporting periods.</footer></main>
+
+<script type="application/json" id="daily-data">[{"date":"2026-12-25","cutoff":"14:11","note":"First check at 2:11 pm IST. All five uploads showed 19h at check time. @sales.mastery.clips shared the @sales.gyaan Reel. Counted once.","statuses":["No new Reel found","Reel insights","Collab with @sales.gyaan","Public views","Public views","Public metrics","Public metrics","No new upload found"],"rows":[["Instagram","@sales.gyaan","DhVQaceoNSC","The 60-second sales rule","2026-12-24",2640,31,27,null,16,3,"https://www.instagram.com/sales.gyaan/reel/DhVQaceoNSC/"],["Instagram","@cold.calling.gyaan","DhVRP50AwOh","They said \u201cYes, I\u2019m interested.\u201d What next?","2026-12-24",1921,null,null,null,null,null,"https://www.instagram.com/cold.calling.gyaan/reel/DhVRP50AwOh/"],["Instagram","@groweasy_ai","DhVRrY2NfaS","Why January gym ads came too late","2026-12-24",1111,null,null,null,null,null,"https://www.instagram.com/groweasy_ai/reel/DhVRrY2NfaS/"],["YouTube","@salesgyaan","DMfuu6UFdGg","The 60-Second Sales Rule | Joe Girard\u2019s 13,001 Car Success Story","2026-12-24",431,23,null,null,null,null,"https://www.youtube.com/shorts/DMfuu6UFdGg"],["YouTube","@salesmastery.by.groweasy","3smUgtKgJNk","Say the Negative First to Win More Clients","2026-12-24",1,1,null,null,null,null,"https://www.youtube.com/shorts/3smUgtKgJNk"]]}]</script><script>
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const fields=['Platform','Account','Video ID','Title','Published','Views','Likes','Shares','Reshares','Saves','Followers gained','URL'], metrics=[5,10,6,7,8,9,12], name=k=>k===10?'Growth':k===12?'Per 1K':fields[k], fmt=n=>n==null?'—':n.toLocaleString('en-US',{maximumFractionDigits:2})
 const handles=["@tej.groweasy", "@sales.gyaan", "@sales.mastery.clips", "@cold.calling.gyaan", "@groweasy_ai", "@salesgyaan", "@salesmastery.by.groweasy", "@Tej.Groweasy"]
 const live=window.synced||{}
-let reports=window.daily||[]
+let reports=JSON.parse($('daily-data').textContent)
 const current=()=>reports.find(d=>d.date===$('day').value)
 function combined(){if(current())return current().rows;return [...new Map([...data,...Object.values(live).flatMap(x=>x.rows)].map(r=>[JSON.stringify(r.slice(0,3)),r])).values()]}
 const profiles=handles.map((a,i)=>[i<5?'Instagram':'YouTube',a])
 function coverage(){let d=current();$('profiles').innerHTML=profiles.map(([p,a],i)=>'<div style="padding:8px"><span class="dot '+(i<5?'ig':'yt')+'"></span><a target="_blank" rel="noreferrer" href="'+(i<5?'https://www.instagram.com/'+a.slice(1)+'/':'https://www.youtube.com/'+a+(i===5?'/shorts':''))+'">'+a+'</a><small>'+p+' · '+(d?esc(d.statuses[i]):live[a]?'Synced '+esc(live[a].time):'Awaiting authorization')+'</small></div>').join('')
 }
-$('choices').innerHTML=handles.map(a=>'<option value="'+a+'"></option>').join('')
+
 const key='framewise1', rate=r=>r[5]&&r[10]!=null?1000*r[10]/r[5]:null, val=(r,k)=>k===12?rate(r):r[k], color=r=>r[0]==='Instagram'?'ig':'yt'
 let data=[],shown=[],sort=5,dir=-1
 
@@ -35,7 +30,7 @@ $('rank').innerHTML=metrics.map(k=>'<option value="'+k+'">'+(k===12?'Growth per 
 function reset(){
 $('search').value=$('platform').value=''
 $('account').innerHTML='<option value="">All accounts</option>'+[...new Set([...profiles,...combined()].map(r=>r[1]))].map(a=>'<option>'+esc(a)+'</option>').join('')
-$('clear').hidden=!data.length
+
 draw()}
 function compare(k,d){return(a,b)=>{let x=val(a,k),y=val(b,k);return x==null?+(y!=null):y==null?-1:d*(typeof x==='number'?x-y:x.localeCompare(y))}}
 function draw(){
@@ -44,7 +39,7 @@ shown=combined().filter(r=>(!$('platform').value||r[0]===$('platform').value)&&(
 $('statusText').textContent=d?'24 hours ending '+d.cutoff+' IST':'Manual imports & API data'
 $('note').textContent=d?d.note:'These records are separate from your daily reports.'
 $('summary').textContent=shown.length+' uploads · '+new Set(shown.map(r=>r[0]+r[1])).size+' posting accounts · '+fmt(shown.reduce((s,r)=>s+(r[5]||0),0))+' reported views'
-$('clear').hidden=!!d||!data.length
+
 $('cards').innerHTML=metrics.slice(0,6).map(k=>{let a=shown.filter(r=>r[k]!=null);return '<article>'+name(k)+'<b>'+fmt(a.length?a.reduce((s,r)=>s+r[k],0):null)+'</b><small>'+a.length+' of '+shown.length+' videos</small></article>'}).join('')
 let k=+$('rank').value, top=shown.filter(r=>val(r,k)!=null).sort(compare(k,-1)).slice(0,5)
 $('bars').innerHTML=top.map(r=>'<div class=bar><div class=cut title="'+esc(r[3])+'">'+esc(r[3])+'<small>'+esc(r[1])+'</small></div><div class=track><div class='+color(r)+' style="width:'+100*val(r,k)/(val(top[0],k)||1)+'%"></div></div><b>'+fmt(val(r,k))+'</b></div>').join('')||'<p>No reported values for this selection.</p>'
@@ -53,41 +48,6 @@ $('head').innerHTML='<tr>'+cols.map(j=>'<th data-k="'+j+'">'+name(j)+(sort===j?(
 $('bodyRows').innerHTML=shown.map(r=>'<tr><td><div class=cut title="'+esc(r[3])+'">'+(/^https:\/\//i.test(r[11])?'<a target=_blank rel=noreferrer href="'+esc(r[11])+'">'+esc(r[3])+'</a>':esc(r[3]))+'</div><small><span class="dot '+color(r)+'"></span>'+r[0]+' · '+esc(r[1])+'</small></td><td>'+esc(r[4]||'—')+'</td>'+cols.slice(2).map(j=>'<td>'+fmt(val(r,j))+'</td>').join('')+'</tr>').join('')||'<tr><td>No matching videos</td></tr>'
 }
 
-function parse(s){
-s=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim()
-let sep=[',',';','\t'].sort((a,b)=>s.split('\n')[0].split(b).length-s.split('\n')[0].split(a).length)[0]
-let rows=[],row=[],v='',q=false
-for(let i=0;i<=s.length;i++){let c=s[i]??'\n'
-if(c==='"'){if(q&&s[i+1]==='"'){v+='"';i++}else q=!q}
-else if(!q&&(c===sep||c==='\n')){row.push(v.trim());v='';if(c==='\n'){if(row.some(Boolean))rows.push(row);row=[]}}
-else v+=c}
-if(q||rows.length<2)throw Error('Check CSV quotes and include at least one video.')
-let clean=x=>x.toLowerCase().replace(/[^a-z0-9]/g,''),h=rows.shift().map(clean)
-let aliases=['','page name|channel name|account username|username','content|post id|media id|reel id','video title|caption|description','video publish time|publish time|date published','video views|plays','like count','share count','reposts','saved','follows|subscribers gained|new followers','permalink|video url|post url']
-let idx=fields.map((f,i)=>[f,...aliases[i].split('|').filter(Boolean)].map(x=>h.indexOf(clean(x))).find(x=>x>=0))
-return rows.flatMap((a,i)=>{
-let r=idx.map(j=>(a[j]||'').replace(/^'(?=[=+@-])/,'')),fail=m=>{throw Error('Row '+(i+2)+' • '+m)}
-if(/^total$/i.test(r[2]))return []
-r[0]=r[0]||$('source').value;r[0]=['Instagram','YouTube'].find(x=>clean(x)===clean(r[0]))
-if(!r[0])fail('Unknown platform')
-r[1]||=$('page').value.trim();let match=profiles.find(([p,a])=>p===r[0]&&a.toLowerCase()===('@'+r[1].replace(/^@/,'')).toLowerCase());if(match)r[1]=match[1];if(!r[1])fail('Enter the account name')
-r[2]||=r[11];if(!r[2])fail('Missing video ID or URL')
-r[3]||=r[2]
-if(!r[11]&&r[0]==='YouTube'&&/^[\w-]{11}$/.test(r[2]))r[11]='https://youtu.be/'+r[2]
-for(let j=5;j<=10;j++){let n=r[j];if(/^(|—|-|n\/a)$/i.test(n)){r[j]=null;continue}
-if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.0+)?$/.test(n))fail('Check '+fields[j])
-r[j]=Number(n.replaceAll(',',''))}
-if(r.slice(5,11).every(x=>x==null))fail('No supported metrics found')
-return [r]})}
-$('loadBtn').onclick=async()=>{try{
-let f=$('file').files[0];if(!f)throw Error('Choose a file first.')
-let rows=parse(await f.text());if(!rows.length)throw Error('No videos found.')
-let merged=[...new Map([...data,...rows].map(r=>[JSON.stringify(r.slice(0,3)),r])).values()]
-localStorage.setItem(key,JSON.stringify(merged));data=merged;$('day').value='manual';reset();$('modal').close()
-}catch(e){$('error').textContent=e.message}}
-$('add').onclick=()=>{$('error').textContent='';$('modal').showModal()}
-$('closeBtn').onclick=()=>$('modal').close()
-$('clear').onclick=()=>{if(confirm('Remove all imported videos from this browser?')){localStorage.removeItem(key);data=[];reset()}}
 $('exportBtn').onclick=()=>{
 let csv=[fields,...shown].map(r=>r.map(x=>'"'+String(x??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='GrowEasy-'+$('day').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
@@ -102,24 +62,14 @@ function install(days){
  reset()
 }
 $('day').onchange=reset
-if(local){
- install(reports)
- setInterval(()=>{let script=document.createElement('script');script.src='daily.js?'+Date.now();script.onload=()=>{if(JSON.stringify(window.daily)!==JSON.stringify(reports))install(window.daily);script.remove()};document.head.append(script)},60000)
-}else{
- $('add').remove()
- document.querySelector('main').hidden=true
- let auth=''
- const load=async()=>{
+install(reports)
+if(location.protocol==='https:')setInterval(async()=>{
  try{
- let res=await fetch('/api/reports',{headers:{Authorization:'Bearer '+auth},cache:'no-store'})
- if(!res.ok){$('msg').textContent=res.status===401?'Check the viewing password.':'Report unavailable. Check deployment settings.';if(res.status===401)auth='';return}
- let days=await res.json()
- if(!days.length){$('msg').textContent='Waiting for the first PC sync.';return}
- if(!reports.length||JSON.stringify(days)!==JSON.stringify(reports))install(days)
- $('gate').hidden=true;document.querySelector('main').hidden=false;$('exportBtn').hidden=false
- }catch{$('msg').textContent='Could not load reports. Try again.'}
- }
- $('gate').onsubmit=e=>{e.preventDefault();auth=$('password').value;$('password').value='';load()}
- setInterval(()=>{if(auth)load()},60000)
-}
+ const res=await fetch(location.pathname,{cache:'no-store'})
+ if(!res.ok)return
+ const src=new DOMParser().parseFromString(await res.text(),'text/html')
+ const days=JSON.parse(src.getElementById('daily-data').textContent)
+ if(JSON.stringify(days)!==JSON.stringify(reports))install(days)
+ }catch{}
+},60000)
 </script></html>
